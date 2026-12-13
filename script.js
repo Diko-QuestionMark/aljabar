@@ -165,7 +165,7 @@ const MONSTER_SVGS = {
 };
 
 /* =========================================================
- * 3. KONFIGURASI 6 STAGE (2 BAB) & PROGRESS PERSISTENCE
+ * 3. KONFIGURASI 6 STAGE (2 BAB) & KURIKULUM TERSTRUKTUR
  * ========================================================= */
 const STAGES = [
   {
@@ -175,11 +175,11 @@ const STAGES = [
     name: 'Slime Penjumlahan',
     formulaLabel: 'a ± c = d',
     sprite: 'slime',
-    maxHp: 5,
+    maxHp: 8,
     type: 'addsub',
     badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
     intro: 'Mulai pelan-pelan! Pecahkan kotak misteri untuk menyerang Slime.',
-    clearSummary: 'Kamu sudah paham konsep dasar variabel dan cara membalik tambah/kurang!'
+    clearSummary: 'Kamu sudah terlatih membalik operasi penjumlahan dan pengurangan pada variabel!'
   },
   {
     id: 2,
@@ -188,11 +188,11 @@ const STAGES = [
     name: 'Kelelawar Pembagian',
     formulaLabel: 'a ÷ k = d',
     sprite: 'bat',
-    maxHp: 5,
+    maxHp: 8,
     type: 'div',
     badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30',
     intro: 'Kelelawar membawa perisai pembagian! Lihat panduan visual di bawah untuk soal pertamamu.',
-    clearSummary: 'Keren! Sekarang kamu tahu kebalikan pembagian adalah perkalian.'
+    clearSummary: 'Keren! Sekarang kamu mantap membalik pembagian menjadi perkalian.'
   },
   {
     id: 3,
@@ -201,11 +201,11 @@ const STAGES = [
     name: 'Goblin Perkalian',
     formulaLabel: 'ka = d',
     sprite: 'goblin',
-    maxHp: 6,
+    maxHp: 8,
     type: 'mul',
     badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
     intro: 'Mini-Boss Bab 1! Perhatikan bagaimana 2a berarti 2 kotak yang sama besar.',
-    clearSummary: 'Bab 1 tuntas! Konsep koefisien variabel (seperti 3a atau 4n) sudah kamu kuasai.'
+    clearSummary: 'Bab 1 tuntas! Konsep koefisien variabel (seperti 3a, 4n, atau 5x) sudah kamu kuasai.'
   },
   {
     id: 4,
@@ -214,11 +214,11 @@ const STAGES = [
     name: 'Ksatria Dua Langkah',
     formulaLabel: 'ka ± c = d',
     sprite: 'knight',
-    maxHp: 6,
+    maxHp: 8,
     type: 'linear',
     badgeClass: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30',
     intro: 'Selamat datang di Bab 2! Ksatria ini memakai perisai 2 langkah—buang angka bebas dulu, lalu bagi!',
-    clearSummary: 'Hebat! Persamaan linear dua langkah sekarang bukan masalah lagi.'
+    clearSummary: 'Hebat! Persamaan linear dua langkah (tambah maupun kurang) sudah lancar kamu pecahkan.'
   },
   {
     id: 5,
@@ -227,11 +227,11 @@ const STAGES = [
     name: 'Penyihir Kurung',
     formulaLabel: 'k(a ± c) = d',
     sprite: 'wizard',
-    maxHp: 6,
+    maxHp: 8,
     type: 'paren',
     badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-400/30',
     intro: 'Penyihir mengunci variabel di dalam tanda kurung! Bagi dulu dengan angka di luar kurung.',
-    clearSummary: 'Luar biasa! Kamu berhasil menaklukkan persamaan tanda kurung (distributif).'
+    clearSummary: 'Luar biasa! Kamu berhasil menaklukkan persamaan tanda kurung (distributif) dan membedakannya dari linear biasa.'
   },
   {
     id: 6,
@@ -240,20 +240,86 @@ const STAGES = [
     name: 'Golem Aljabar (Boss)',
     formulaLabel: 'Campuran & px = qx + c',
     sprite: 'golem',
-    maxHp: 8,
+    maxHp: 10,
     type: 'boss',
     badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-400/30',
-    intro: 'Final Boss! Kalahkan perisai campuran Golem dan waspadai Fase 2 di 3 HP terakhirnya.',
+    intro: 'Final Boss! Tunjukkan penguasaan semua materi di Fase 1, lalu taklukkan Fase 2 di 5 HP terakhirnya.',
     clearSummary: 'Sempurna! Semua materi inti Persamaan Linear Satu Variabel SMP Kelas 7 telah kamu kuasai.'
   }
 ];
+
+/* Kurikulum terstruktur per stage (1 langkah = 1 HP monster, tidak terpotong critical) */
+const STAGE_CURRICULA = {
+  addsub: [
+    { tutorialKey: 'add_box', phaseLabel: 'Pengenalan Konsep' },
+    { tutorialKey: 'add_var', phaseLabel: 'Pengenalan Variabel' },
+    { type: 'add', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Tambah' },
+    { type: 'add', tier: 'medium', varName: 'a', phaseLabel: 'Latihan Tambah' },
+    { tutorialKey: 'sub_var', phaseLabel: 'Pengenalan Kurang' },
+    { type: 'sub', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Kurang' },
+    { type: 'sub', tier: 'medium', varName: 'n', phaseLabel: 'Variasi Variabel' },
+    { type: 'addsub', tier: 'hard', varName: 'a', phaseLabel: 'Uji Akhir Stage' }
+  ],
+  div: [
+    { tutorialKey: 'div_intro', phaseLabel: 'Pengenalan Konsep' },
+    { type: 'div', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Inti' },
+    { type: 'div', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Inti' },
+    { type: 'div', tier: 'medium', varName: 'a', phaseLabel: 'Latihan Inti' },
+    { type: 'div', tier: 'medium', varName: 'n', phaseLabel: 'Variasi Variabel' },
+    { type: 'div', tier: 'hard', varName: 'a', phaseLabel: 'Tantangan Angka' },
+    { type: 'addsub', tier: 'medium', varName: 'n', phaseLabel: 'Review Materi Lalu', isReview: true },
+    { type: 'div', tier: 'hard', varName: 'n', phaseLabel: 'Uji Akhir Stage' }
+  ],
+  mul: [
+    { tutorialKey: 'mul_intro', phaseLabel: 'Pengenalan Konsep' },
+    { type: 'mul', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Inti' },
+    { type: 'mul', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Inti' },
+    { type: 'mul', tier: 'medium', varName: 'a', phaseLabel: 'Latihan Inti' },
+    { type: 'mul', tier: 'medium', varName: 'n', phaseLabel: 'Variasi Variabel' },
+    { type: 'mul', tier: 'hard', varName: 'x', phaseLabel: 'Variasi Variabel' },
+    { type: 'div', tier: 'medium', varName: 'a', phaseLabel: 'Review Materi Lalu', isReview: true },
+    { type: 'mul', tier: 'hard', varName: 'n', phaseLabel: 'Uji Akhir Stage' }
+  ],
+  linear: [
+    { tutorialKey: 'linear_add_intro', phaseLabel: 'Pengenalan Konsep' },
+    { type: 'linear_add', tier: 'easy', varName: 'a', phaseLabel: 'Latihan 2 Langkah (+)' },
+    { type: 'linear_add', tier: 'medium', varName: 'a', phaseLabel: 'Latihan 2 Langkah (+)' },
+    { tutorialKey: 'linear_sub_intro', phaseLabel: 'Pengenalan Pola (-)' },
+    { type: 'linear_sub', tier: 'easy', varName: 'a', phaseLabel: 'Latihan 2 Langkah (-)' },
+    { type: 'linear_sub', tier: 'medium', varName: 'n', phaseLabel: 'Variasi Variabel' },
+    { type: 'mul', tier: 'hard', varName: 'n', phaseLabel: 'Review Bab 1', isReview: true },
+    { type: 'linear', tier: 'hard', varName: 'x', phaseLabel: 'Uji Akhir Stage' }
+  ],
+  paren: [
+    { tutorialKey: 'paren_add_intro', phaseLabel: 'Pengenalan Konsep' },
+    { type: 'paren_add', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Kurung (+)' },
+    { type: 'paren_add', tier: 'medium', varName: 'a', phaseLabel: 'Latihan Kurung (+)' },
+    { tutorialKey: 'paren_sub_intro', phaseLabel: 'Pengenalan Kurung (-)' },
+    { type: 'paren_sub', tier: 'easy', varName: 'a', phaseLabel: 'Latihan Kurung (-)' },
+    { type: 'paren_sub', tier: 'medium', varName: 'n', phaseLabel: 'Variasi Variabel' },
+    { type: 'linear', tier: 'medium', varName: 'a', phaseLabel: 'Review 2 Langkah', isReview: true },
+    { type: 'paren', tier: 'hard', varName: 'x', phaseLabel: 'Uji Akhir Stage' }
+  ],
+  boss: [
+    { type: 'addsub', tier: 'hard', varName: 'n', phaseLabel: 'Fase 1: Pemanasan', isReview: true },
+    { type: 'div', tier: 'hard', varName: 'a', phaseLabel: 'Fase 1: Review Bab 1', isReview: true },
+    { type: 'linear', tier: 'medium', varName: 'a', phaseLabel: 'Fase 1: Dua Langkah' },
+    { type: 'paren', tier: 'medium', varName: 'n', phaseLabel: 'Fase 1: Tanda Kurung' },
+    { type: 'linear', tier: 'hard', varName: 'x', phaseLabel: 'Fase 1: Ujian Akhir' },
+    { tutorialKey: 'bothsides_intro', phaseLabel: 'PERISAI EMAS BOSS!', isBossPhase2: true },
+    { type: 'bothsides', tier: 'easy', varName: 'x', phaseLabel: 'PERISAI EMAS BOSS!', isBossPhase2: true },
+    { type: 'bothsides', tier: 'medium', varName: 'x', phaseLabel: 'PERISAI EMAS BOSS!', isBossPhase2: true },
+    { type: 'bothsides', tier: 'medium', varName: 'x', phaseLabel: 'PERISAI EMAS BOSS!', isBossPhase2: true },
+    { type: 'bothsides', tier: 'hard', varName: 'x', phaseLabel: 'SERANGAN TERAKHIR!', isBossPhase2: true }
+  ]
+};
 
 const SAVE_KEY = 'perisai_aljabar_save_v3';
 
 function loadSave() {
   const fallback = {
     unlockedStage: 0,
-    stars: [0, 0, 0, 0, 0, 0],
+    stars: STAGES.map(() => 0),
     freeMode: false,
     bestEndless: 0
   };
@@ -306,248 +372,334 @@ function buildOptions(answer, smartDistractors) {
   return Array.from(options).sort(() => Math.random() - 0.5);
 }
 
-function generateProblem(stageType, opts = {}) {
-  const {
-    turnInStage = 1,
-    isBossPhase2 = false,
-    isBossPhase2Intro = false,
-    isEndless = false,
-    avoidEquation = '',
-    altVar = false
-  } = opts;
+function buildTutorialProblem(key, spec) {
+  const baseMeta = {
+    autoTutorial: true,
+    isBossPhase2: Boolean(spec.isBossPhase2),
+    isReview: false,
+    phaseLabel: spec.phaseLabel || 'Pengenalan Konsep'
+  };
 
-  // --- TUTORIAL BY DESIGN (Giliran Pertama Konsep Baru) ---
-  if (!isEndless) {
-    if (stageType === 'addsub' && turnInStage === 1) {
-      return {
-        varName: '?',
-        equation: '? + 2 = 5',
-        displayHtml: '<span class="mystery-box">?</span> + 2 = 5',
-        answer: 3,
-        options: buildOptions(3, [7, 2, 4]),
-        autoTutorial: true,
-        tutorialLog: 'Angka berapa yang cocok masuk ke <strong class="text-sky-300">kotak misteri [?]</strong> supaya hasilnya 5?',
-        explainWrong: (p) => `Kalau isi kotak = ${p}, maka ${p} + 2 = ${p + 2} (bukan 5). Coba angka lain!`,
-        hints: [
-          {
-            boxes: ['?'],
-            extra: '+ 2 = 5',
-            desc: 'Angka berapa ditambah 2 hasilnya 5? Kita bisa hitung mundur: 5 - 2.'
-          },
-          {
-            boxes: ['?'],
-            extra: '= 5 - 2',
-            desc: 'Tinggal hitung 5 - 2 untuk membuka isi kotak misteri!'
-          }
-        ]
-      };
-    }
-
-    if (stageType === 'addsub' && turnInStage === 2) {
-      return {
-        varName: 'a',
-        equation: 'a + 3 = 7',
-        displayHtml: '<span class="mystery-box">a</span> + 3 = 7',
-        answer: 4,
-        options: buildOptions(4, [10, 3, 5]),
-        autoTutorial: true,
-        tutorialLog: 'Bagus! Sekarang kotak misteri kita beri nama huruf <strong class="text-sky-300">a</strong>. Itulah yang disebut variabel!',
-        explainWrong: (p) => `Kalau a = ${p}, maka ${p} + 3 = ${p + 3} (bukan 7). Serangan memantul!`,
-        hints: [
-          {
-            boxes: ['a'],
-            extra: '+ 3 = 7',
-            desc: "Huruf 'a' sama saja dengan kotak misteri tadi. Buang +3 dari kedua sisi → a = 7 - 3."
-          },
-          {
-            boxes: ['a'],
-            extra: '= 7 - 3',
-            desc: 'Tinggal hitung 7 - 3 untuk menemukan isi kotak a!'
-          }
-        ]
-      };
-    }
-
-    if (stageType === 'div' && turnInStage === 1) {
-      return {
-        varName: 'a',
-        equation: 'a ÷ 2 = 3',
-        answer: 6,
-        options: buildOptions(6, [5, 1, 8]),
-        autoTutorial: true,
-        tutorialLog: 'Konsep baru! Jika kotak <strong class="text-sky-300">a</strong> dibagi 2 bagian dan tiap bagian berisi 3, berapa total isinya?',
-        explainWrong: (p) => `Kalau a = ${p}, maka ${p} ÷ 2 = ${(p / 2).toString().replace('.', ',')} (bukan 3). Serangan memantul!`,
-        hints: [
-          {
-            boxes: ['3', '3'],
-            extra: '= a',
-            desc: "Kotak 'a' dibagi 2 sama rata menghasilkan 3 per bagian. Kebalikan bagi (÷) adalah kali (×)!"
-          },
-          {
-            boxes: ['a'],
-            extra: '= 3 × 2',
-            desc: 'Kalikan 3 × 2 untuk menemukan total isi kotak a!'
-          }
-        ]
-      };
-    }
-
-    if (stageType === 'mul' && turnInStage === 1) {
-      return {
-        varName: 'a',
-        equation: '2a = 6',
-        answer: 3,
-        options: buildOptions(3, [4, 12, 8]),
-        autoTutorial: true,
-        tutorialLog: 'Konsep baru! <strong class="text-sky-300">2a</strong> bukan angka puluhan, tapi artinya ada <strong>2 kotak a</strong> yang sama besar!',
-        explainWrong: (p) => `Kalau a = ${p}, maka 2 × ${p} = ${2 * p} (bukan 6). Serangan memantul!`,
-        hints: [
-          {
-            boxes: ['a', 'a'],
-            extra: '= 6',
-            desc: '2a berarti ada 2 kotak a yang totalnya 6. Bagi rata 6 ke dalam 2 kotak!'
-          },
-          {
-            boxes: ['a'],
-            extra: '= 6 ÷ 2',
-            desc: 'Hitung 6 ÷ 2 untuk tahu isi satu kotak a!'
-          }
-        ]
-      };
-    }
-
-    if (stageType === 'linear' && turnInStage === 1) {
-      return {
-        varName: 'a',
-        equation: '2a + 1 = 7',
-        answer: 3,
-        options: buildOptions(3, [4, 6, 2]),
-        autoTutorial: true,
-        tutorialLog: 'Perisai 2 langkah! Selalu <strong class="text-amber-300">buang angka +1 dulu</strong>, baru bagi rata kotaknya.',
-        explainWrong: (p) => `Kalau a = ${p}, maka 2(${p}) + 1 = ${2 * p + 1} (bukan 7). Serangan memantul!`,
-        hints: [
-          {
-            boxes: ['a', 'a'],
-            extra: '+ 1 = 7',
-            desc: 'Langkah 1: Buang +1 dari kedua sisi → tersisa 2 kotak a = 7 - 1 = 6.'
-          },
-          {
-            boxes: ['a'],
-            extra: '= 6 ÷ 2',
-            desc: 'Langkah 2: Bagi rata 6 ke 2 kotak → hitung 6 ÷ 2!'
-          }
-        ]
-      };
-    }
-
-    if (stageType === 'paren' && turnInStage === 1) {
-      return {
-        varName: 'a',
-        equation: '2(a + 1) = 8',
-        answer: 3,
-        options: buildOptions(3, [4, 5, 7]),
-        autoTutorial: true,
-        tutorialLog: 'Perisai kurung! <strong class="text-purple-300">2(a + 1)</strong> artinya ada 2 paket kotak <strong>[a + 1]</strong>. Bagi 2 dulu!',
-        explainWrong: (p) => `Kalau a = ${p}, maka 2(${p} + 1) = ${2 * (p + 1)} (bukan 8). Serangan memantul!`,
-        hints: [
-          {
-            boxes: ['a + 1', 'a + 1'],
-            extra: '= 8',
-            desc: 'Langkah 1: Karena ada 2 paket [a + 1] = 8, satu paket bernilai 8 ÷ 2 = 4 → a + 1 = 4.'
-          },
-          {
-            boxes: ['a'],
-            extra: '= 4 - 1',
-            desc: 'Langkah 2: Dari a + 1 = 4, tinggal hitung 4 - 1!'
-          }
-        ]
-      };
-    }
-
-    if (isBossPhase2Intro) {
-      return {
-        varName: 'x',
-        equation: '3x = x + 6',
-        answer: 3,
-        options: buildOptions(3, [6, 2, 4]),
-        isBossPhase2: true,
-        autoTutorial: true,
-        tutorialLog: 'FASE AKHIR BOSS! Ada kotak <strong class="text-amber-300">[x]</strong> di kedua sisi—buang 1 kotak dari kiri &amp; kanan biar adil!',
-        explainWrong: (p) => `Kalau x = ${p}, kiri = ${3 * p} sedangkan kanan = ${p + 6} (tidak sama!). Serangan memantul!`,
-        hints: [
-          {
-            boxes: ['x', 'x', 'x'],
-            extra: '= [x] + 6',
-            desc: 'Langkah 1: Coret 1 kotak [x] dari kiri dan kanan → tersisa 2x = 6.'
-          },
-          {
-            boxes: ['x'],
-            extra: '= 6 ÷ 2',
-            desc: 'Langkah 2: Sekarang 2 kotak [x] bernilai 6 → hitung 6 ÷ 2!'
-          }
-        ]
-      };
-    }
+  if (key === 'add_box') {
+    return {
+      ...baseMeta,
+      varName: '?',
+      equation: '? + 2 = 5',
+      displayHtml: '<span class="mystery-box">?</span> + 2 = 5',
+      answer: 3,
+      options: buildOptions(3, [7, 2, 4]),
+      tutorialLog: 'Angka berapa yang cocok masuk ke <strong class="text-sky-300">kotak misteri [?]</strong> supaya hasilnya 5?',
+      explainWrong: (p) => `Kalau isi kotak = ${p}, maka ${p} + 2 = ${p + 2} (bukan 5). Coba angka lain!`,
+      hints: [
+        {
+          boxes: ['?'],
+          extra: '+ 2 = 5',
+          desc: 'Angka berapa ditambah 2 hasilnya 5? Kita bisa hitung mundur: 5 - 2.'
+        },
+        {
+          boxes: ['?'],
+          extra: '= 5 - 2',
+          desc: 'Tinggal hitung 5 - 2 untuk membuka isi kotak misteri!'
+        }
+      ]
+    };
   }
 
-  // --- GENERATOR SOAL REGULER ---
-  let actualType = stageType;
-  if (stageType === 'boss') {
-    if (isBossPhase2) actualType = 'bothsides';
-    else actualType = Math.random() < 0.55 ? 'linear' : 'paren';
-  } else if (stageType === 'endless') {
+  if (key === 'add_var') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: 'a + 3 = 7',
+      displayHtml: '<span class="mystery-box">a</span> + 3 = 7',
+      answer: 4,
+      options: buildOptions(4, [10, 3, 5]),
+      tutorialLog: 'Bagus! Sekarang kotak misteri kita beri nama huruf <strong class="text-sky-300">a</strong>. Itulah yang disebut variabel!',
+      explainWrong: (p) => `Kalau a = ${p}, maka ${p} + 3 = ${p + 3} (bukan 7). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['a'],
+          extra: '+ 3 = 7',
+          desc: "Huruf 'a' sama saja dengan kotak misteri tadi. Buang +3 dari kedua sisi → a = 7 - 3."
+        },
+        {
+          boxes: ['a'],
+          extra: '= 7 - 3',
+          desc: 'Tinggal hitung 7 - 3 untuk menemukan isi kotak a!'
+        }
+      ]
+    };
+  }
+
+  if (key === 'sub_var') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: 'a - 2 = 5',
+      answer: 7,
+      options: buildOptions(7, [3, 6, 8]),
+      tutorialLog: 'Sekarang tanda <strong class="text-emerald-300">kurang (-)</strong>! Kebalikan pengurangan adalah <strong>penjumlahan (+)</strong>.',
+      explainWrong: (p) => `Kalau a = ${p}, maka ${p} - 2 = ${p - 2} (bukan 5). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['a'],
+          extra: '- 2 = 5',
+          desc: 'Karena kotak a dikurangi 2 jadi 5, tambahkan kembali 2 ke kedua sisi → a = 5 + 2.'
+        },
+        {
+          boxes: ['a'],
+          extra: '= 5 + 2',
+          desc: 'Tinggal hitung 5 + 2 untuk menemukan isi kotak a!'
+        }
+      ]
+    };
+  }
+
+  if (key === 'div_intro') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: 'a ÷ 2 = 3',
+      answer: 6,
+      options: buildOptions(6, [5, 1, 8]),
+      tutorialLog: 'Konsep baru! Jika kotak <strong class="text-sky-300">a</strong> dibagi 2 bagian dan tiap bagian berisi 3, berapa total isinya?',
+      explainWrong: (p) => `Kalau a = ${p}, maka ${p} ÷ 2 = ${(p / 2).toString().replace('.', ',')} (bukan 3). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['3', '3'],
+          extra: '= a',
+          desc: "Kotak 'a' dibagi 2 sama rata menghasilkan 3 per bagian. Kebalikan bagi (÷) adalah kali (×)!"
+        },
+        {
+          boxes: ['a'],
+          extra: '= 3 × 2',
+          desc: 'Kalikan 3 × 2 untuk menemukan total isi kotak a!'
+        }
+      ]
+    };
+  }
+
+  if (key === 'mul_intro') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: '2a = 6',
+      answer: 3,
+      options: buildOptions(3, [4, 12, 8]),
+      tutorialLog: 'Konsep baru! <strong class="text-sky-300">2a</strong> bukan angka puluhan, tapi artinya ada <strong>2 kotak a</strong> yang sama besar!',
+      explainWrong: (p) => `Kalau a = ${p}, maka 2 × ${p} = ${2 * p} (bukan 6). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['a', 'a'],
+          extra: '= 6',
+          desc: '2a berarti ada 2 kotak a yang totalnya 6. Bagi rata 6 ke dalam 2 kotak!'
+        },
+        {
+          boxes: ['a'],
+          extra: '= 6 ÷ 2',
+          desc: 'Hitung 6 ÷ 2 untuk tahu isi satu kotak a!'
+        }
+      ]
+    };
+  }
+
+  if (key === 'linear_add_intro') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: '2a + 1 = 7',
+      answer: 3,
+      options: buildOptions(3, [4, 6, 2]),
+      tutorialLog: 'Perisai 2 langkah! Selalu <strong class="text-amber-300">buang angka +1 dulu</strong>, baru bagi rata kotaknya.',
+      explainWrong: (p) => `Kalau a = ${p}, maka 2(${p}) + 1 = ${2 * p + 1} (bukan 7). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['a', 'a'],
+          extra: '+ 1 = 7',
+          desc: 'Langkah 1: Buang +1 dari kedua sisi → tersisa 2 kotak a = 7 - 1 = 6.'
+        },
+        {
+          boxes: ['a'],
+          extra: '= 6 ÷ 2',
+          desc: 'Langkah 2: Bagi rata 6 ke 2 kotak → hitung 6 ÷ 2!'
+        }
+      ]
+    };
+  }
+
+  if (key === 'linear_sub_intro') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: '2a - 3 = 5',
+      answer: 4,
+      options: buildOptions(4, [1, 8, 3]),
+      tutorialLog: 'Sekarang pola <strong class="text-amber-300">kurang (-)</strong> di 2 langkah! Tambahkan 3 dulu ke kedua sisi, lalu bagi 2.',
+      explainWrong: (p) => `Kalau a = ${p}, maka 2(${p}) - 3 = ${2 * p - 3} (bukan 5). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['a', 'a'],
+          extra: '- 3 = 5',
+          desc: 'Langkah 1: Tambahkan 3 ke kedua sisi → tersisa 2 kotak a = 5 + 3 = 8.'
+        },
+        {
+          boxes: ['a'],
+          extra: '= 8 ÷ 2',
+          desc: 'Langkah 2: Bagi rata 8 ke 2 kotak → hitung 8 ÷ 2!'
+        }
+      ]
+    };
+  }
+
+  if (key === 'paren_add_intro') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: '2(a + 1) = 8',
+      answer: 3,
+      options: buildOptions(3, [4, 5, 7]),
+      tutorialLog: 'Perisai kurung! <strong class="text-purple-300">2(a + 1)</strong> artinya ada 2 paket kotak <strong>[a + 1]</strong>. Bagi 2 dulu!',
+      explainWrong: (p) => `Kalau a = ${p}, maka 2(${p} + 1) = ${2 * (p + 1)} (bukan 8). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['a + 1', 'a + 1'],
+          extra: '= 8',
+          desc: 'Langkah 1: Karena ada 2 paket [a + 1] = 8, satu paket bernilai 8 ÷ 2 = 4 → a + 1 = 4.'
+        },
+        {
+          boxes: ['a'],
+          extra: '= 4 - 1',
+          desc: 'Langkah 2: Dari a + 1 = 4, tinggal hitung 4 - 1!'
+        }
+      ]
+    };
+  }
+
+  if (key === 'paren_sub_intro') {
+    return {
+      ...baseMeta,
+      varName: 'a',
+      equation: '2(a - 1) = 6',
+      answer: 4,
+      options: buildOptions(4, [2, 3, 5]),
+      tutorialLog: 'Kurung dengan tanda <strong class="text-purple-300">kurang (-)</strong>! Bagi 2 dulu untuk membuka kurung, lalu tambahkan 1.',
+      explainWrong: (p) => `Kalau a = ${p}, maka 2(${p} - 1) = ${2 * (p - 1)} (bukan 6). Serangan memantul!`,
+      hints: [
+        {
+          boxes: ['a - 1', 'a - 1'],
+          extra: '= 6',
+          desc: 'Langkah 1: Bagi kedua sisi dengan 2 → tersisa a - 1 = 6 ÷ 2 = 3.'
+        },
+        {
+          boxes: ['a'],
+          extra: '= 3 + 1',
+          desc: 'Langkah 2: Dari a - 1 = 3, tinggal hitung 3 + 1!'
+        }
+      ]
+    };
+  }
+
+  // bothsides_intro
+  return {
+    ...baseMeta,
+    varName: 'x',
+    equation: '3x = x + 6',
+    answer: 3,
+    options: buildOptions(3, [6, 2, 4]),
+    isBossPhase2: true,
+    tutorialLog: 'FASE AKHIR BOSS! Ada kotak <strong class="text-amber-300">[x]</strong> di kedua sisi—buang 1 kotak dari kiri &amp; kanan biar adil!',
+    explainWrong: (p) => `Kalau x = ${p}, kiri = ${3 * p} sedangkan kanan = ${p + 6} (tidak sama!). Serangan memantul!`,
+    hints: [
+      {
+        boxes: ['x', 'x', 'x'],
+        extra: '= [x] + 6',
+        desc: 'Langkah 1: Coret 1 kotak [x] dari kiri dan kanan → tersisa 2x = 6.'
+      },
+      {
+        boxes: ['x'],
+        extra: '= 6 ÷ 2',
+        desc: 'Langkah 2: Sekarang 2 kotak [x] bernilai 6 → hitung 6 ÷ 2!'
+      }
+    ]
+  };
+}
+
+function generateProblem(stageType, opts = {}) {
+  const {
+    stepSpec = null,
+    isEndless = false,
+    avoidEquation = '',
+    usedEquations = null
+  } = opts;
+
+  // --- KURIKULUM TERSTRUKTUR (CAMPAIGN) ---
+  if (!isEndless && stepSpec && stepSpec.tutorialKey) {
+    return buildTutorialProblem(stepSpec.tutorialKey, stepSpec);
+  }
+
+  let actualType = stepSpec ? stepSpec.type : stageType;
+  const tier = stepSpec ? (stepSpec.tier || 'medium') : 'medium';
+  const isBossPhase2 = Boolean(stepSpec && stepSpec.isBossPhase2);
+  const isReview = Boolean(stepSpec && stepSpec.isReview);
+  const phaseLabel = stepSpec ? stepSpec.phaseLabel : 'Perisai Aljabar';
+
+  if (isEndless || actualType === 'endless') {
     const pool = ['addsub', 'div', 'mul', 'linear', 'paren', 'bothsides'];
     actualType = pool[randInt(0, pool.length - 1)];
   }
 
-  const v = actualType === 'bothsides' ? 'x' : (altVar ? 'n' : 'a');
+  const v = stepSpec && stepSpec.varName
+    ? stepSpec.varName
+    : (actualType === 'bothsides' ? 'x' : ['a', 'n', 'a'][randInt(0, 2)]);
 
-  for (let attempt = 0; attempt < 18; attempt++) {
+  for (let attempt = 0; attempt < 24; attempt++) {
     let ans, k, c, d, equation, hints, explainWrong, smartDistractors;
 
-    if (actualType === 'addsub') {
-      const isAdd = Math.random() < 0.5;
-      ans = randInt(2, 12);
-      c = randInt(2, 9);
-      if (isAdd) {
-        d = ans + c;
-        equation = `${v} + ${c} = ${d}`;
-        smartDistractors = [d + c, ans + 1, Math.max(1, ans - 1)];
-        explainWrong = (p) => `Kalau ${v} = ${p}, maka ${p} + ${c} = ${p + c} (bukan ${d}). Serangan memantul!`;
-        hints = [
-          {
-            boxes: [v],
-            extra: `+ ${c} = ${d}`,
-            desc: `Buang +${c} dari kedua sisi → ${v} = ${d} - ${c}.`
-          },
-          {
-            boxes: [v],
-            extra: `= ${d} - ${c}`,
-            desc: `Tinggal hitung ${d} - ${c} untuk menemukan nilai ${v}!`
-          }
-        ];
-      } else {
-        ans = randInt(c + 2, c + 12);
-        d = ans - c;
-        equation = `${v} - ${c} = ${d}`;
-        smartDistractors = [Math.max(1, d - c), ans - 1, ans + 2];
-        explainWrong = (p) => `Kalau ${v} = ${p}, maka ${p} - ${c} = ${p - c} (bukan ${d}). Serangan memantul!`;
-        hints = [
-          {
-            boxes: [v],
-            extra: `- ${c} = ${d}`,
-            desc: `Tambahkan ${c} ke kedua sisi → ${v} = ${d} + ${c}.`
-          },
-          {
-            boxes: [v],
-            extra: `= ${d} + ${c}`,
-            desc: `Tinggal hitung ${d} + ${c} untuk menemukan nilai ${v}!`
-          }
-        ];
-      }
-    } else if (actualType === 'div') {
-      k = randInt(2, 5);
-      d = randInt(2, 8);
+    let resolvedType = actualType;
+    if (actualType === 'addsub') resolvedType = Math.random() < 0.5 ? 'add' : 'sub';
+    if (actualType === 'linear') resolvedType = Math.random() < 0.5 ? 'linear_add' : 'linear_sub';
+    if (actualType === 'paren') resolvedType = Math.random() < 0.5 ? 'paren_add' : 'paren_sub';
+
+    if (resolvedType === 'add') {
+      ans = tier === 'easy' ? randInt(2, 7) : (tier === 'hard' ? randInt(6, 15) : randInt(4, 11));
+      c = tier === 'easy' ? randInt(2, 6) : (tier === 'hard' ? randInt(5, 12) : randInt(3, 9));
+      d = ans + c;
+      equation = `${v} + ${c} = ${d}`;
+      smartDistractors = [d + c, ans + 1, Math.max(1, ans - 1)];
+      explainWrong = (p) => `Kalau ${v} = ${p}, maka ${p} + ${c} = ${p + c} (bukan ${d}). Serangan memantul!`;
+      hints = [
+        {
+          boxes: [v],
+          extra: `+ ${c} = ${d}`,
+          desc: `Buang +${c} dari kedua sisi → ${v} = ${d} - ${c}.`
+        },
+        {
+          boxes: [v],
+          extra: `= ${d} - ${c}`,
+          desc: `Tinggal hitung ${d} - ${c} untuk menemukan nilai ${v}!`
+        }
+      ];
+    } else if (resolvedType === 'sub') {
+      c = tier === 'easy' ? randInt(2, 5) : (tier === 'hard' ? randInt(5, 11) : randInt(3, 8));
+      d = tier === 'easy' ? randInt(2, 7) : (tier === 'hard' ? randInt(6, 14) : randInt(4, 10));
+      ans = d + c;
+      equation = `${v} - ${c} = ${d}`;
+      smartDistractors = [Math.max(1, d - c), ans - 1, ans + 2];
+      explainWrong = (p) => `Kalau ${v} = ${p}, maka ${p} - ${c} = ${p - c} (bukan ${d}). Serangan memantul!`;
+      hints = [
+        {
+          boxes: [v],
+          extra: `- ${c} = ${d}`,
+          desc: `Tambahkan ${c} ke kedua sisi → ${v} = ${d} + ${c}.`
+        },
+        {
+          boxes: [v],
+          extra: `= ${d} + ${c}`,
+          desc: `Tinggal hitung ${d} + ${c} untuk menemukan nilai ${v}!`
+        }
+      ];
+    } else if (resolvedType === 'div') {
+      k = tier === 'easy' ? randInt(2, 3) : (tier === 'hard' ? randInt(4, 6) : randInt(3, 5));
+      d = tier === 'easy' ? randInt(2, 5) : (tier === 'hard' ? randInt(4, 9) : randInt(3, 7));
       ans = k * d;
       equation = `${v} ÷ ${k} = ${d}`;
       smartDistractors = [d + k, Math.max(1, Math.round(d / k)), ans + k, Math.max(1, ans - k)];
@@ -564,9 +716,9 @@ function generateProblem(stageType, opts = {}) {
           desc: `Hitung ${d} × ${k} untuk menemukan nilai ${v}!`
         }
       ];
-    } else if (actualType === 'mul') {
-      k = randInt(2, 6);
-      ans = randInt(2, 9);
+    } else if (resolvedType === 'mul') {
+      k = tier === 'easy' ? randInt(2, 3) : (tier === 'hard' ? randInt(4, 7) : randInt(3, 5));
+      ans = tier === 'easy' ? randInt(2, 6) : (tier === 'hard' ? randInt(4, 10) : randInt(3, 8));
       d = k * ans;
       equation = `${k}${v} = ${d}`;
       smartDistractors = [Math.max(1, d - k), ans + 1, Math.max(1, ans - 1)];
@@ -583,101 +735,100 @@ function generateProblem(stageType, opts = {}) {
           desc: `Bagi rata ${d} ke dalam ${k} kotak → hitung ${d} ÷ ${k}!`
         }
       ];
-    } else if (actualType === 'linear') {
-      const isAdd = Math.random() < 0.5;
-      k = randInt(2, 4);
-      ans = randInt(2, 8);
-      c = randInt(2, 8);
-      if (isAdd) {
-        d = k * ans + c;
-        equation = `${k}${v} + ${c} = ${d}`;
-        const afterStep1 = d - c;
-        smartDistractors = [Math.round((d + c) / k), afterStep1, ans + 1];
-        explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p}) + ${c} = ${k * p + c} (bukan ${d}). Serangan memantul!`;
-        hints = [
-          {
-            boxes: Array(k).fill(v),
-            extra: `+ ${c} = ${d}`,
-            desc: `Buang +${c} dulu dari kedua sisi → tersisa ${k}${v} = ${afterStep1}.`
-          },
-          {
-            boxes: [v],
-            extra: `= ${afterStep1} ÷ ${k}`,
-            desc: `Sekarang ${k} kotak '${v}' bernilai ${afterStep1}. Bagi rata: ${afterStep1} ÷ ${k}!`
-          }
-        ];
-      } else {
-        d = k * ans - c;
-        if (d <= 0) {
-          ans += 3;
-          d = k * ans - c;
+    } else if (resolvedType === 'linear_add') {
+      k = tier === 'easy' ? randInt(2, 3) : (tier === 'hard' ? randInt(3, 5) : randInt(2, 4));
+      ans = tier === 'easy' ? randInt(2, 5) : (tier === 'hard' ? randInt(4, 9) : randInt(3, 7));
+      c = tier === 'easy' ? randInt(2, 5) : (tier === 'hard' ? randInt(4, 9) : randInt(2, 7));
+      d = k * ans + c;
+      equation = `${k}${v} + ${c} = ${d}`;
+      const afterStep1 = d - c;
+      smartDistractors = [Math.round((d + c) / k), afterStep1, ans + 1];
+      explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p}) + ${c} = ${k * p + c} (bukan ${d}). Serangan memantul!`;
+      hints = [
+        {
+          boxes: Array(k).fill(v),
+          extra: `+ ${c} = ${d}`,
+          desc: `Buang +${c} dulu dari kedua sisi → tersisa ${k}${v} = ${afterStep1}.`
+        },
+        {
+          boxes: [v],
+          extra: `= ${afterStep1} ÷ ${k}`,
+          desc: `Sekarang ${k} kotak '${v}' bernilai ${afterStep1}. Bagi rata: ${afterStep1} ÷ ${k}!`
         }
-        equation = `${k}${v} - ${c} = ${d}`;
-        const afterStep1 = d + c;
-        smartDistractors = [Math.max(1, Math.round((d - c) / k)), afterStep1, Math.max(1, ans - 1)];
-        explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p}) - ${c} = ${k * p - c} (bukan ${d}). Serangan memantul!`;
-        hints = [
-          {
-            boxes: Array(k).fill(v),
-            extra: `- ${c} = ${d}`,
-            desc: `Tambahkan ${c} dulu ke kedua sisi → tersisa ${k}${v} = ${afterStep1}.`
-          },
-          {
-            boxes: [v],
-            extra: `= ${afterStep1} ÷ ${k}`,
-            desc: `Sekarang ${k} kotak '${v}' bernilai ${afterStep1}. Bagi rata: ${afterStep1} ÷ ${k}!`
-          }
-        ];
+      ];
+    } else if (resolvedType === 'linear_sub') {
+      k = tier === 'easy' ? randInt(2, 3) : (tier === 'hard' ? randInt(3, 5) : randInt(2, 4));
+      ans = tier === 'easy' ? randInt(3, 6) : (tier === 'hard' ? randInt(4, 9) : randInt(3, 8));
+      c = tier === 'easy' ? randInt(2, 4) : (tier === 'hard' ? randInt(4, 9) : randInt(2, 7));
+      d = k * ans - c;
+      if (d <= 0) {
+        ans += 3;
+        d = k * ans - c;
       }
-    } else if (actualType === 'paren') {
-      const isAdd = Math.random() < 0.5;
-      k = randInt(2, 4);
-      c = randInt(1, 5);
-      if (isAdd) {
-        ans = randInt(2, 7);
-        const inner = ans + c;
-        d = k * inner;
-        equation = `${k}(${v} + ${c}) = ${d}`;
-        smartDistractors = [inner, inner + c, Math.max(1, ans - 1)];
-        explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p} + ${c}) = ${k * (p + c)} (bukan ${d}). Serangan memantul!`;
-        hints = [
-          {
-            boxes: Array(k).fill(`${v} + ${c}`),
-            extra: `= ${d}`,
-            desc: `Langkah 1: Bagi kedua sisi dengan ${k} → tersisa ${v} + ${c} = ${inner}.`
-          },
-          {
-            boxes: [v],
-            extra: `= ${inner} - ${c}`,
-            desc: `Langkah 2: Dari ${v} + ${c} = ${inner}, hitung ${inner} - ${c}!`
-          }
-        ];
-      } else {
-        ans = randInt(c + 2, c + 7);
-        const inner = ans - c;
-        d = k * inner;
-        equation = `${k}(${v} - ${c}) = ${d}`;
-        smartDistractors = [inner, Math.max(1, inner - c), ans + 1];
-        explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p} - ${c}) = ${k * (p - c)} (bukan ${d}). Serangan memantul!`;
-        hints = [
-          {
-            boxes: Array(k).fill(`${v} - ${c}`),
-            extra: `= ${d}`,
-            desc: `Langkah 1: Bagi kedua sisi dengan ${k} → tersisa ${v} - ${c} = ${inner}.`
-          },
-          {
-            boxes: [v],
-            extra: `= ${inner} + ${c}`,
-            desc: `Langkah 2: Dari ${v} - ${c} = ${inner}, hitung ${inner} + ${c}!`
-          }
-        ];
-      }
+      equation = `${k}${v} - ${c} = ${d}`;
+      const afterStep1 = d + c;
+      smartDistractors = [Math.max(1, Math.round((d - c) / k)), afterStep1, Math.max(1, ans - 1)];
+      explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p}) - ${c} = ${k * p - c} (bukan ${d}). Serangan memantul!`;
+      hints = [
+        {
+          boxes: Array(k).fill(v),
+          extra: `- ${c} = ${d}`,
+          desc: `Tambahkan ${c} dulu ke kedua sisi → tersisa ${k}${v} = ${afterStep1}.`
+        },
+        {
+          boxes: [v],
+          extra: `= ${afterStep1} ÷ ${k}`,
+          desc: `Sekarang ${k} kotak '${v}' bernilai ${afterStep1}. Bagi rata: ${afterStep1} ÷ ${k}!`
+        }
+      ];
+    } else if (resolvedType === 'paren_add') {
+      k = tier === 'easy' ? randInt(2, 3) : (tier === 'hard' ? randInt(3, 5) : randInt(2, 4));
+      c = tier === 'easy' ? randInt(1, 3) : (tier === 'hard' ? randInt(2, 6) : randInt(1, 5));
+      ans = tier === 'easy' ? randInt(2, 5) : (tier === 'hard' ? randInt(4, 8) : randInt(2, 7));
+      const inner = ans + c;
+      d = k * inner;
+      equation = `${k}(${v} + ${c}) = ${d}`;
+      smartDistractors = [inner, inner + c, Math.max(1, ans - 1)];
+      explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p} + ${c}) = ${k * (p + c)} (bukan ${d}). Serangan memantul!`;
+      hints = [
+        {
+          boxes: Array(k).fill(`${v} + ${c}`),
+          extra: `= ${d}`,
+          desc: `Langkah 1: Bagi kedua sisi dengan ${k} → tersisa ${v} + ${c} = ${inner}.`
+        },
+        {
+          boxes: [v],
+          extra: `= ${inner} - ${c}`,
+          desc: `Langkah 2: Dari ${v} + ${c} = ${inner}, hitung ${inner} - ${c}!`
+        }
+      ];
+    } else if (resolvedType === 'paren_sub') {
+      k = tier === 'easy' ? randInt(2, 3) : (tier === 'hard' ? randInt(3, 5) : randInt(2, 4));
+      c = tier === 'easy' ? randInt(1, 3) : (tier === 'hard' ? randInt(2, 5) : randInt(1, 4));
+      ans = tier === 'easy' ? randInt(c + 2, c + 5) : (tier === 'hard' ? randInt(c + 4, c + 8) : randInt(c + 2, c + 7));
+      const inner = ans - c;
+      d = k * inner;
+      equation = `${k}(${v} - ${c}) = ${d}`;
+      smartDistractors = [inner, Math.max(1, inner - c), ans + 1];
+      explainWrong = (p) => `Kalau ${v} = ${p}, maka ${k}(${p} - ${c}) = ${k * (p - c)} (bukan ${d}). Serangan memantul!`;
+      hints = [
+        {
+          boxes: Array(k).fill(`${v} - ${c}`),
+          extra: `= ${d}`,
+          desc: `Langkah 1: Bagi kedua sisi dengan ${k} → tersisa ${v} - ${c} = ${inner}.`
+        },
+        {
+          boxes: [v],
+          extra: `= ${inner} + ${c}`,
+          desc: `Langkah 2: Dari ${v} - ${c} = ${inner}, hitung ${inner} + ${c}!`
+        }
+      ];
     } else {
       // bothsides: px = qx + c
-      const q = randInt(1, 2);
-      const diff = randInt(2, 3);
+      const q = tier === 'easy' ? 1 : (tier === 'hard' ? randInt(2, 3) : randInt(1, 2));
+      const diff = tier === 'easy' ? 2 : (tier === 'hard' ? randInt(3, 4) : randInt(2, 3));
       const p = q + diff;
-      ans = randInt(2, 7);
+      ans = tier === 'easy' ? randInt(2, 5) : (tier === 'hard' ? randInt(4, 8) : randInt(2, 7));
       c = diff * ans;
       const rightX = q === 1 ? v : `${q}${v}`;
       equation = `${p}${v} = ${rightX} + ${c}`;
@@ -697,13 +848,16 @@ function generateProblem(stageType, opts = {}) {
       ];
     }
 
-    if (equation !== avoidEquation || attempt === 17) {
+    const isDuplicate = equation === avoidEquation || (usedEquations && usedEquations.has(equation));
+    if (!isDuplicate || attempt === 23) {
       return {
         varName: v,
         equation,
         answer: ans,
         options: buildOptions(ans, smartDistractors),
-        isBossPhase2: isBossPhase2,
+        isBossPhase2,
+        isReview,
+        phaseLabel,
         autoTutorial: false,
         explainWrong,
         hints
@@ -720,10 +874,10 @@ const state = {
   stageIdx: 0,
   heroHp: 100,
   heroMaxHp: 100,
-  monsterHp: 5,
-  monsterMaxHp: 5,
+  monsterHp: 8,
+  monsterMaxHp: 8,
   turnInStage: 0,
-  bossPhase2Shown: false,
+  usedEquations: new Set(),
   endlessScore: 0,
   endlessSpriteIdx: 0,
   currentProblem: null,
@@ -895,17 +1049,18 @@ function syncSettingsUI() {
 
 function renderHome() {
   const totalStars = saveData.stars.reduce((a, b) => a + b, 0);
-  el.menuStarCount.textContent = `${totalStars}/${STAGES.length * 3}`;
-  el.homeStarCount.textContent = `${totalStars}/${STAGES.length * 3}`;
+  const maxStars = STAGES.length * 3;
+  el.menuStarCount.textContent = `${totalStars}/${maxStars}`;
+  el.homeStarCount.textContent = `${totalStars}/${maxStars}`;
   el.homeEndlessRecord.textContent = `Rekor: ${saveData.bestEndless}`;
   syncSettingsUI();
 
   // Rank & Continue CTA
   const nextStageIdx = Math.min(saveData.unlockedStage, STAGES.length - 1);
   const nextStage = STAGES[nextStageIdx];
-  if (totalStars >= 15) {
+  if (totalStars >= maxStars - 3) {
     el.homeHeroRank.textContent = 'Master Aljabar';
-    el.homeHeroStatus.textContent = 'Semua bab telah terbuka! Kejar 18 bintang atau uji diri di Arena.';
+    el.homeHeroStatus.textContent = `Semua bab telah terbuka! Kejar ${maxStars} bintang atau uji diri di Arena.`;
   } else if (saveData.unlockedStage >= 3) {
     el.homeHeroRank.textContent = 'Ksatria Variabel';
     el.homeHeroStatus.textContent = `Bab 2 sudah terbuka! Tantang ${nextStage.name} sekarang.`;
@@ -947,7 +1102,7 @@ function renderHome() {
     el.menuEndlessStatus.textContent = `Rekor: ${saveData.bestEndless}`;
     el.menuEndlessStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-500/25 text-purple-200 border border-purple-400/40';
   } else {
-    el.endlessLockBadge.textContent = 'Tamatkan Stage 6';
+    el.endlessLockBadge.textContent = `Tamatkan Stage ${STAGES.length}`;
     el.endlessLockBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
     el.menuEndlessStatus.textContent = 'Terkunci';
     el.menuEndlessStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/70 text-slate-400 border border-slate-700';
@@ -992,7 +1147,7 @@ function renderHome() {
             <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${stage.badgeClass}">S${stage.id}</span>
             <span class="text-xs font-extrabold text-white truncate">${stage.name}</span>
           </div>
-          <div class="text-[11px] text-slate-400 font-mono mt-0.5">${stage.formulaLabel} • ${stage.maxHp} HP</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">${stage.formulaLabel} • ${stage.maxHp} Soal</div>
         </div>
         <div class="shrink-0 flex flex-col items-end gap-0.5">
           <div class="flex items-center gap-0.5">${starsHtml}</div>
@@ -1081,7 +1236,7 @@ function loadStage(idx, keepHeroHp = false) {
   state.monsterHp = stage.maxHp;
   state.monsterMaxHp = stage.maxHp;
   state.turnInStage = 0;
-  state.bossPhase2Shown = false;
+  state.usedEquations = new Set();
   state.lastEquation = '';
   state.combo = 0;
   state.maxCombo = 0;
@@ -1108,6 +1263,7 @@ function startEndlessMode() {
   state.monsterMaxHp = 3;
   state.endlessScore = 0;
   state.endlessSpriteIdx = randInt(0, STAGES.length - 1);
+  state.usedEquations = new Set();
   state.lastEquation = '';
   state.combo = 0;
   state.maxCombo = 0;
@@ -1127,53 +1283,61 @@ function loadNextProblem() {
   state.hintLevel = 0;
   state.wrongOnCurrent = 0;
 
-  let isBossPhase2 = false;
-  let isBossPhase2Intro = false;
   let stageType = 'endless';
-  let altVar = false;
+  let stepSpec = null;
 
   if (state.mode === 'campaign') {
     const stage = STAGES[state.stageIdx];
     stageType = stage.type;
-    if (stage.id === 3 && state.monsterHp <= 2) altVar = true;
-    if (stage.id === 6 && state.monsterHp <= 3) {
-      isBossPhase2 = true;
-      if (!state.bossPhase2Shown) {
-        isBossPhase2Intro = true;
-        state.bossPhase2Shown = true;
-      }
+    const curriculum = STAGE_CURRICULA[stage.type];
+    if (curriculum && curriculum.length > 0) {
+      const stepIdx = Math.min(state.turnInStage - 1, curriculum.length - 1);
+      stepSpec = curriculum[stepIdx];
     }
   }
 
   state.currentProblem = generateProblem(stageType, {
-    turnInStage: state.turnInStage,
-    isBossPhase2,
-    isBossPhase2Intro,
+    stepSpec,
     isEndless: state.mode === 'endless',
     avoidEquation: state.lastEquation,
-    altVar
+    usedEquations: state.mode === 'campaign' ? state.usedEquations : null
   });
   state.lastEquation = state.currentProblem.equation;
+  if (state.mode === 'campaign') {
+    state.usedEquations.add(state.currentProblem.equation);
+  }
 
-  // Gaya Perisai
-  el.equationShield.classList.remove('anim-shield-shatter', 'anim-shield-deflect', 'anim-shield', 'anim-shield-boss', 'border-sky-400/80', 'border-amber-400', 'border-emerald-400/80');
+  const isBossPhase2 = Boolean(state.currentProblem.isBossPhase2);
+  const isReview = Boolean(state.currentProblem.isReview);
+
+  // Gaya Perisai sesuai fase kurikulum
+  el.equationShield.classList.remove(
+    'anim-shield-shatter', 'anim-shield-deflect', 'anim-shield', 'anim-shield-boss',
+    'border-sky-400/80', 'border-amber-400', 'border-amber-400/80', 'border-emerald-400/80'
+  );
   el.shieldCrack.classList.add('hidden');
 
   if (isBossPhase2) {
     el.equationShield.classList.add('anim-shield-boss', 'border-amber-400');
-    el.shieldLabel.textContent = 'PERISAI EMAS BOSS!';
+    el.shieldLabel.textContent = state.currentProblem.phaseLabel || 'PERISAI EMAS BOSS!';
     el.shieldLabel.className = 'text-[10px] uppercase tracking-wider text-amber-300 font-extrabold mb-0.5';
     el.arenaGlowTop.classList.remove('bg-indigo-500/15');
     el.arenaGlowTop.classList.add('bg-rose-500/25');
   } else if (state.currentProblem.autoTutorial) {
     el.equationShield.classList.add('anim-shield', 'border-emerald-400/80');
-    el.shieldLabel.textContent = 'Pengenalan Konsep';
+    el.shieldLabel.textContent = state.currentProblem.phaseLabel || 'Pengenalan Konsep';
     el.shieldLabel.className = 'text-[10px] uppercase tracking-wider text-emerald-300 font-bold mb-0.5';
+    el.arenaGlowTop.classList.remove('bg-rose-500/25');
+    el.arenaGlowTop.classList.add('bg-indigo-500/15');
+  } else if (isReview) {
+    el.equationShield.classList.add('anim-shield', 'border-amber-400/80');
+    el.shieldLabel.textContent = state.currentProblem.phaseLabel || 'Review Materi Lalu';
+    el.shieldLabel.className = 'text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-0.5';
     el.arenaGlowTop.classList.remove('bg-rose-500/25');
     el.arenaGlowTop.classList.add('bg-indigo-500/15');
   } else {
     el.equationShield.classList.add('anim-shield', 'border-sky-400/80');
-    el.shieldLabel.textContent = 'Perisai Aljabar';
+    el.shieldLabel.textContent = state.currentProblem.phaseLabel || 'Perisai Aljabar';
     el.shieldLabel.className = 'text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold mb-0.5';
     el.arenaGlowTop.classList.remove('bg-rose-500/25');
     el.arenaGlowTop.classList.add('bg-indigo-500/15');
@@ -1201,6 +1365,8 @@ function loadNextProblem() {
     el.btnAnalisisText.textContent = 'Skill: Analisis';
     if (state.mode === 'campaign' && state.turnInStage === 1) {
       setLog(STAGES[state.stageIdx].intro);
+    } else if (isReview) {
+      setLog('Soal <strong class="text-amber-300">Review</strong>! Masih ingat cara memecahkan pola dari materi sebelumnya?');
     }
   }
 
@@ -1219,7 +1385,7 @@ function loadNextProblem() {
 
 function calcStageStars() {
   const acc = state.stats.attempts > 0 ? Math.round((state.stats.correct / state.stats.attempts) * 100) : 0;
-  if (acc >= 85 && state.heroHp >= 70) return 3;
+  if (acc >= 85 && state.heroHp >= 70 && state.stats.hintsUsed <= 1) return 3;
   if (acc >= 65 || state.heroHp >= 40) return 2;
   return 1;
 }
@@ -1259,7 +1425,8 @@ function handleAnswer(selectedVal, btnEl) {
     if (state.combo > state.maxCombo) state.maxCombo = state.combo;
 
     const isCritical = state.combo >= 3;
-    const damage = isCritical ? 2 : 1;
+    // Damage tetap 1 per soal agar setiap langkah kurikulum terselesaikan penuh
+    const damage = 1;
 
     SoundFX.attack();
     setTimeout(() => (isCritical ? SoundFX.critical() : SoundFX.shatter()), 120);
@@ -1285,9 +1452,11 @@ function handleAnswer(selectedVal, btnEl) {
         }
       }
 
+      let healed = 0;
       if (isCritical && state.heroHp < state.heroMaxHp) {
-        state.heroHp = Math.min(state.heroMaxHp, state.heroHp + 5);
-        spawnFloatingText(el.heroDamageLayer, '+5 HP', 'text-emerald-300');
+        healed = Math.min(8, state.heroMaxHp - state.heroHp);
+        state.heroHp += healed;
+        spawnFloatingText(el.heroDamageLayer, `+${healed} HP`, 'text-emerald-300');
       }
 
       if (state.monsterHp <= 0) {
@@ -1297,7 +1466,7 @@ function handleAnswer(selectedVal, btnEl) {
         el.monsterSvgContainer.classList.add('anim-monster-hit');
         spawnFloatingText(
           el.monsterDamageLayer,
-          isCritical ? 'KRITIS -2!' : 'PECAH -1',
+          isCritical ? 'KRITIS! -1' : 'PECAH -1',
           isCritical ? 'text-yellow-300' : 'text-amber-300'
         );
       }
@@ -1305,7 +1474,10 @@ function handleAnswer(selectedVal, btnEl) {
       updateHUD();
       const v = state.currentProblem.varName === '?' ? 'kotak' : state.currentProblem.varName;
       if (isCritical) {
-        setLog(`Serangan <strong class="text-yellow-300">KRITIS 2 DMG (Combo x${state.combo})</strong>! Nilai <strong class="text-emerald-300">${v} = ${selectedVal}</strong> tepat sekali!`);
+        const bonusNote = state.mode === 'endless'
+          ? 'Bonus +2 Skor!'
+          : (healed > 0 ? `Bonus pulih +${healed} HP!` : 'Fokus mantap!');
+        setLog(`Serangan <strong class="text-yellow-300">KRITIS (Combo x${state.combo})</strong>! ${bonusNote} Nilai <strong class="text-emerald-300">${v} = ${selectedVal}</strong> tepat sekali!`);
       } else {
         setLog(`Tepat sekali! Nilai <strong class="text-emerald-300">${v} = ${selectedVal}</strong> menghancurkan perisai!`);
       }
@@ -1452,7 +1624,7 @@ function endGame(isWin, starsEarned = 0) {
     el.endBadge.textContent = 'Kampanye Tamat!';
     el.endBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
     el.endTitle.textContent = 'Golem Aljabar Kalah!';
-    el.endSubtitle.textContent = 'Luar biasa! Kamu telah menaklukkan semua 6 stage dan membuka Arena Tanpa Batas.';
+    el.endSubtitle.textContent = `Luar biasa! Kamu telah menaklukkan semua ${STAGES.length} stage dan membuka Arena Tanpa Batas.`;
     el.endIcon.innerHTML = `
       <svg class="w-11 h-11 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0110 0v1a5 5 0 01-10 0V12zm10-3h2a2 2 0 010 4h-2M7 9H5a2 2 0 000 4h2"></path>
@@ -1504,8 +1676,8 @@ window.onload = function () {
   renderHome();
 
   if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 
   // Navigasi Menu Utama (Home Screen)
   el.btnMenuPlay.addEventListener('click', () => {
@@ -1547,7 +1719,7 @@ window.onload = function () {
       return;
     }
     resetConfirmArmed = false;
-    saveData = { unlockedStage: 0, stars: [0, 0, 0, 0, 0, 0], freeMode: false, bestEndless: 0 };
+    saveData = { unlockedStage: 0, stars: STAGES.map(() => 0), freeMode: false, bestEndless: 0 };
     persistSave();
     renderHome();
     el.btnSettingReset.textContent = 'Progres Berhasil Direset!';
