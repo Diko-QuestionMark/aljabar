@@ -388,7 +388,7 @@ function buildTutorialProblem(key, spec) {
       displayHtml: '<span class="mystery-box">?</span> + 2 = 5',
       answer: 3,
       options: buildOptions(3, [7, 2, 4]),
-      tutorialLog: 'Angka berapa yang cocok masuk ke <strong class="text-sky-300">kotak misteri [?]</strong> supaya hasilnya 5?',
+      tutorialLog: 'Slime Penjumlahan memasang perisai kotak misteri! Pilih nilai <strong class="text-sky-300">[?]</strong> untuk menyerang.',
       explainWrong: (p) => `Kalau isi kotak = ${p}, maka ${p} + 2 = ${p + 2} (bukan 5). Coba angka lain!`,
       hints: [
         {
@@ -413,7 +413,7 @@ function buildTutorialProblem(key, spec) {
       displayHtml: '<span class="mystery-box">a</span> + 3 = 7',
       answer: 4,
       options: buildOptions(4, [10, 3, 5]),
-      tutorialLog: 'Bagus! Sekarang kotak misteri kita beri nama huruf <strong class="text-sky-300">a</strong>. Itulah yang disebut variabel!',
+      tutorialLog: 'Perisai Slime berubah jadi huruf <strong class="text-sky-300">a</strong>! Pecahkan untuk melancarkan serangan.',
       explainWrong: (p) => `Kalau a = ${p}, maka ${p} + 3 = ${p + 3} (bukan 7). Serangan memantul!`,
       hints: [
         {
@@ -437,7 +437,7 @@ function buildTutorialProblem(key, spec) {
       equation: 'a - 2 = 5',
       answer: 7,
       options: buildOptions(7, [3, 6, 8]),
-      tutorialLog: 'Sekarang tanda <strong class="text-emerald-300">kurang (-)</strong>! Kebalikan pengurangan adalah <strong>penjumlahan (+)</strong>.',
+      tutorialLog: 'Slime mengganti perisainya ke pola <strong class="text-emerald-300">kurang (-)</strong>! Pilih jawaban di bawah.',
       explainWrong: (p) => `Kalau a = ${p}, maka ${p} - 2 = ${p - 2} (bukan 5). Serangan memantul!`,
       hints: [
         {
@@ -461,7 +461,7 @@ function buildTutorialProblem(key, spec) {
       equation: 'a ÷ 2 = 3',
       answer: 6,
       options: buildOptions(6, [5, 1, 8]),
-      tutorialLog: 'Konsep baru! Jika kotak <strong class="text-sky-300">a</strong> dibagi 2 bagian dan tiap bagian berisi 3, berapa total isinya?',
+      tutorialLog: 'Kelelawar Pembagian mengangkat perisai barunya! Pilih nilai <strong class="text-sky-300">a</strong> untuk menyerang.',
       explainWrong: (p) => `Kalau a = ${p}, maka ${p} ÷ 2 = ${(p / 2).toString().replace('.', ',')} (bukan 3). Serangan memantul!`,
       hints: [
         {
@@ -485,7 +485,7 @@ function buildTutorialProblem(key, spec) {
       equation: '2a = 6',
       answer: 3,
       options: buildOptions(3, [4, 12, 8]),
-      tutorialLog: 'Konsep baru! <strong class="text-sky-300">2a</strong> bukan angka puluhan, tapi artinya ada <strong>2 kotak a</strong> yang sama besar!',
+      tutorialLog: 'Goblin Perkalian memunculkan perisai ganda! Hancurkan dengan memilih nilai <strong class="text-sky-300">a</strong>.',
       explainWrong: (p) => `Kalau a = ${p}, maka 2 × ${p} = ${2 * p} (bukan 6). Serangan memantul!`,
       hints: [
         {
@@ -509,7 +509,7 @@ function buildTutorialProblem(key, spec) {
       equation: '2a + 1 = 7',
       answer: 3,
       options: buildOptions(3, [4, 6, 2]),
-      tutorialLog: 'Perisai 2 langkah! Selalu <strong class="text-amber-300">buang angka +1 dulu</strong>, baru bagi rata kotaknya.',
+      tutorialLog: 'Ksatria Dua Langkah memasang perisai berlapis! Tembus pertahanannya dari bawah.',
       explainWrong: (p) => `Kalau a = ${p}, maka 2(${p}) + 1 = ${2 * p + 1} (bukan 7). Serangan memantul!`,
       hints: [
         {
@@ -533,7 +533,7 @@ function buildTutorialProblem(key, spec) {
       equation: '2a - 3 = 5',
       answer: 4,
       options: buildOptions(4, [1, 8, 3]),
-      tutorialLog: 'Sekarang pola <strong class="text-amber-300">kurang (-)</strong> di 2 langkah! Tambahkan 3 dulu ke kedua sisi, lalu bagi 2.',
+      tutorialLog: 'Ksatria mengubah perisainya ke pola <strong class="text-amber-300">kurang (-)</strong>! Siap balas serang?',
       explainWrong: (p) => `Kalau a = ${p}, maka 2(${p}) - 3 = ${2 * p - 3} (bukan 5). Serangan memantul!`,
       hints: [
         {
@@ -557,7 +557,7 @@ function buildTutorialProblem(key, spec) {
       equation: '2(a + 1) = 8',
       answer: 3,
       options: buildOptions(3, [4, 5, 7]),
-      tutorialLog: 'Perisai kurung! <strong class="text-purple-300">2(a + 1)</strong> artinya ada 2 paket kotak <strong>[a + 1]</strong>. Bagi 2 dulu!',
+      tutorialLog: 'Penyihir Kurung merapal perisai paket! Pilih nilai <strong class="text-purple-300">a</strong> untuk memecahkannya.',
       explainWrong: (p) => `Kalau a = ${p}, maka 2(${p} + 1) = ${2 * (p + 1)} (bukan 8). Serangan memantul!`,
       hints: [
         {
@@ -581,7 +581,7 @@ function buildTutorialProblem(key, spec) {
       equation: '2(a - 1) = 6',
       answer: 4,
       options: buildOptions(4, [2, 3, 5]),
-      tutorialLog: 'Kurung dengan tanda <strong class="text-purple-300">kurang (-)</strong>! Bagi 2 dulu untuk membuka kurung, lalu tambahkan 1.',
+      tutorialLog: 'Penyihir mengunci perisainya dengan pola <strong class="text-purple-300">kurang (-)</strong>! Balas serang sekarang!',
       explainWrong: (p) => `Kalau a = ${p}, maka 2(${p} - 1) = ${2 * (p - 1)} (bukan 6). Serangan memantul!`,
       hints: [
         {
@@ -606,7 +606,7 @@ function buildTutorialProblem(key, spec) {
     answer: 3,
     options: buildOptions(3, [6, 2, 4]),
     isBossPhase2: true,
-    tutorialLog: 'FASE AKHIR BOSS! Ada kotak <strong class="text-amber-300">[x]</strong> di kedua sisi—buang 1 kotak dari kiri &amp; kanan biar adil!',
+    tutorialLog: 'Golem mengamuk dan mengaktifkan <strong class="text-amber-300">PERISAI EMAS FASE 2</strong>! Pilih nilai <strong>x</strong> untuk menembusnya!',
     explainWrong: (p) => `Kalau x = ${p}, kiri = ${3 * p} sedangkan kanan = ${p + 6} (tidak sama!). Serangan memantul!`,
     hints: [
       {
@@ -906,28 +906,17 @@ const el = {
   modalGrimoire: document.getElementById('modal-grimoire'),
 
   menuStarCount: document.getElementById('menu-star-count'),
-  menuRankText: document.getElementById('menu-rank-text'),
   btnMenuPlay: document.getElementById('btn-menu-play'),
   btnMenuGrimoire: document.getElementById('btn-menu-grimoire'),
   btnMenuSettings: document.getElementById('btn-menu-settings'),
-  btnMenuEndless: document.getElementById('btn-menu-endless'),
-  menuEndlessStatus: document.getElementById('menu-endless-status'),
   muteBtnMenu: document.getElementById('mute-btn-menu'),
 
   btnStagesBack: document.getElementById('btn-stages-back'),
   homeStarCount: document.getElementById('home-star-count'),
-  homeHeroRank: document.getElementById('home-hero-rank'),
-  homeHeroStatus: document.getElementById('home-hero-status'),
-  btnHomeContinue: document.getElementById('btn-home-continue'),
   homeStagesContainer: document.getElementById('home-stages-container'),
-  homeEndlessRecord: document.getElementById('home-endless-record'),
+  homeEndlessSub: document.getElementById('home-endless-sub'),
   btnEndless: document.getElementById('btn-endless'),
-  endlessLockBadge: document.getElementById('endless-lock-badge'),
-  btnGrimoire: document.getElementById('btn-grimoire'),
   btnCloseGrimoire: document.getElementById('btn-close-grimoire'),
-  btnFreeMode: document.getElementById('btn-free-mode'),
-  freeModeDot: document.getElementById('free-mode-dot'),
-  freeModeLabel: document.getElementById('free-mode-label'),
 
   btnCloseSettings: document.getElementById('btn-close-settings'),
   btnSettingSound: document.getElementById('btn-setting-sound'),
@@ -963,11 +952,13 @@ const el = {
   heroSpriteWrap: document.getElementById('hero-sprite-wrap'),
   heroDamageLayer: document.getElementById('hero-damage-layer'),
 
-  hintVisualPanel: document.getElementById('hint-visual-panel'),
+  modalHint: document.getElementById('modal-hint'),
   hintTitle: document.getElementById('hint-title'),
   hintStepLabel: document.getElementById('hint-step-label'),
   hintBoxes: document.getElementById('hint-boxes'),
   hintDesc: document.getElementById('hint-desc'),
+  btnHintNext: document.getElementById('btn-hint-next'),
+  btnHintClose: document.getElementById('btn-hint-close'),
   battleLogText: document.getElementById('battle-log-text'),
   answersGrid: document.getElementById('answers-grid'),
   btnAnalisis: document.getElementById('btn-analisis'),
@@ -1009,6 +1000,7 @@ function showScreen(name) {
   el.modalPause.classList.add('hidden');
   el.modalSettings.classList.add('hidden');
   el.modalGrimoire.classList.add('hidden');
+  el.modalHint.classList.add('hidden');
   if (name === 'home') {
     renderHome();
     el.screenHome.classList.remove('hidden');
@@ -1052,63 +1044,20 @@ function renderHome() {
   const maxStars = STAGES.length * 3;
   el.menuStarCount.textContent = `${totalStars}/${maxStars}`;
   el.homeStarCount.textContent = `${totalStars}/${maxStars}`;
-  el.homeEndlessRecord.textContent = `Rekor: ${saveData.bestEndless}`;
   syncSettingsUI();
 
-  // Rank & Continue CTA
-  const nextStageIdx = Math.min(saveData.unlockedStage, STAGES.length - 1);
-  const nextStage = STAGES[nextStageIdx];
-  if (totalStars >= maxStars - 3) {
-    el.homeHeroRank.textContent = 'Master Aljabar';
-    el.homeHeroStatus.textContent = `Semua bab telah terbuka! Kejar ${maxStars} bintang atau uji diri di Arena.`;
-  } else if (saveData.unlockedStage >= 3) {
-    el.homeHeroRank.textContent = 'Ksatria Variabel';
-    el.homeHeroStatus.textContent = `Bab 2 sudah terbuka! Tantang ${nextStage.name} sekarang.`;
-  } else if (saveData.unlockedStage > 0) {
-    el.homeHeroRank.textContent = 'Penjelajah Persamaan';
-    el.homeHeroStatus.textContent = `Lanjutkan petualangan melawan ${nextStage.name}!`;
-  } else {
-    el.homeHeroRank.textContent = 'Petualang Pemula';
-    el.homeHeroStatus.textContent = 'Baru pertama kali belajar aljabar? Stage 1 dimulai dari kotak misteri!';
-  }
-  el.btnHomeContinue.textContent = saveData.unlockedStage >= STAGES.length
-    ? 'Lawan Ulang Final Boss →'
-    : `Lanjut: Stage ${nextStage.id} →`;
   el.btnMenuPlay.textContent = saveData.unlockedStage > 0 ? 'Lanjutkan Petualangan' : 'Mulai Petualangan';
-  el.menuRankText.textContent = `${el.homeHeroRank.textContent} • Stage ${nextStage.id} Siap`;
 
-  // Mode Bebas toggle styling
-  if (saveData.freeMode) {
-    el.freeModeDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-    el.freeModeLabel.textContent = 'Mode Bebas: ON';
-    el.btnFreeMode.classList.add('border-emerald-400/50', 'text-emerald-200', 'bg-emerald-500/15');
-    el.btnFreeMode.classList.remove('border-slate-700', 'text-slate-300', 'bg-slate-800/90');
-  } else {
-    el.freeModeDot.className = 'w-2 h-2 rounded-full bg-slate-500';
-    el.freeModeLabel.textContent = 'Mode Bebas: OFF';
-    el.btnFreeMode.classList.remove('border-emerald-400/50', 'text-emerald-200', 'bg-emerald-500/15');
-    el.btnFreeMode.classList.add('border-slate-700', 'text-slate-300', 'bg-slate-800/90');
-  }
-
-  // Endless mode lock state
+  // Endless mode state
   const endlessUnlocked = saveData.freeMode || saveData.unlockedStage >= STAGES.length;
   el.btnEndless.disabled = !endlessUnlocked;
-  el.btnEndless.classList.toggle('opacity-55', !endlessUnlocked);
-  el.btnMenuEndless.disabled = !endlessUnlocked;
-  el.btnMenuEndless.classList.toggle('opacity-50', !endlessUnlocked);
-  if (endlessUnlocked) {
-    el.endlessLockBadge.textContent = 'Terbuka';
-    el.endlessLockBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-500/25 text-purple-200 border border-purple-400/40';
-    el.menuEndlessStatus.textContent = `Rekor: ${saveData.bestEndless}`;
-    el.menuEndlessStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-500/25 text-purple-200 border border-purple-400/40';
-  } else {
-    el.endlessLockBadge.textContent = `Tamatkan Stage ${STAGES.length}`;
-    el.endlessLockBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
-    el.menuEndlessStatus.textContent = 'Terkunci';
-    el.menuEndlessStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/70 text-slate-400 border border-slate-700';
-  }
+  el.btnEndless.classList.toggle('opacity-45', !endlessUnlocked);
+  el.btnEndless.classList.toggle('cursor-not-allowed', !endlessUnlocked);
+  el.homeEndlessSub.textContent = endlessUnlocked
+    ? `Rekor: ${saveData.bestEndless}`
+    : `Tamatkan Stage ${STAGES.length}`;
 
-  // Render daftar 6 stage dibagi 2 Bab
+  // Render daftar stage dibagi 2 Bab
   el.homeStagesContainer.innerHTML = '';
   [1, 2].forEach(chap => {
     const chapStages = STAGES.filter(s => s.chapter === chap);
@@ -1116,8 +1065,8 @@ function renderHome() {
     section.className = 'space-y-2';
 
     const header = document.createElement('div');
-    header.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between';
-    header.innerHTML = `<span>${chapStages[0].chapterName}</span><span>${chap === 1 ? '1 Langkah' : '2 Langkah & Boss'}</span>`;
+    header.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400 px-0.5';
+    header.textContent = chapStages[0].chapterName;
     section.appendChild(header);
 
     chapStages.forEach(stage => {
@@ -1131,11 +1080,11 @@ function renderHome() {
       card.className = `w-full p-3 rounded-2xl border text-left flex items-center gap-3 transition ${
         unlocked
           ? 'bg-slate-900/85 hover:bg-slate-800/90 border-slate-700/80 hover:border-sky-400/60 active:scale-[0.98]'
-          : 'bg-slate-900/40 border-slate-800/70 opacity-50 cursor-not-allowed'
+          : 'bg-slate-900/40 border-slate-800/70 opacity-45 cursor-not-allowed'
       }`;
 
       const starsHtml = [1, 2, 3].map(n =>
-        `<span class="${n <= earnedStars ? 'text-amber-300' : 'text-slate-700'} text-xs">★</span>`
+        `<span class="${n <= earnedStars ? 'text-amber-300' : 'text-slate-700'} text-sm">★</span>`
       ).join('');
 
       card.innerHTML = `
@@ -1143,16 +1092,10 @@ function renderHome() {
           ${unlocked ? MONSTER_SVGS[stage.sprite] : '<svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>'}
         </div>
         <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${stage.badgeClass}">S${stage.id}</span>
-            <span class="text-xs font-extrabold text-white truncate">${stage.name}</span>
-          </div>
-          <div class="text-[11px] text-slate-400 font-mono mt-0.5">${stage.formulaLabel} • ${stage.maxHp} Soal</div>
+          <div class="text-xs font-extrabold text-white truncate">${stage.id}. ${stage.name}</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">${stage.formulaLabel}</div>
         </div>
-        <div class="shrink-0 flex flex-col items-end gap-0.5">
-          <div class="flex items-center gap-0.5">${starsHtml}</div>
-          <span class="text-[10px] font-semibold ${unlocked ? 'text-sky-300' : 'text-slate-500'}">${unlocked ? (earnedStars > 0 ? 'Main Lagi' : 'Mulai') : 'Terkunci'}</span>
-        </div>
+        <div class="shrink-0 flex items-center gap-0.5">${starsHtml}</div>
       `;
 
       if (unlocked) {
@@ -1210,20 +1153,30 @@ function renderHintPanel(hintObj, stepNumber, totalSteps, isAutoTutorial = false
   el.hintBoxes.innerHTML = '';
   hintObj.boxes.forEach(b => {
     const box = document.createElement('span');
-    box.className = 'inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-sky-500/25 border border-sky-400/70 text-sky-200 font-bold';
-    box.textContent = `[${b}]`;
+    box.className = 'inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/60 text-sky-200 font-extrabold';
+    box.textContent = b;
     el.hintBoxes.appendChild(box);
   });
   const extraSpan = document.createElement('span');
-  extraSpan.className = 'text-amber-200 font-bold ml-1';
+  extraSpan.className = 'text-white font-extrabold ml-1';
   extraSpan.textContent = hintObj.extra;
   el.hintBoxes.appendChild(extraSpan);
 
-  el.hintTitle.textContent = isAutoTutorial ? 'Panduan Otomatis (Gratis)' : 'Analisis Perisai';
-  el.hintStepLabel.textContent = `Tahap ${stepNumber}/${totalSteps}`;
+  el.hintTitle.textContent = isAutoTutorial ? 'Panduan' : 'Analisis';
+  el.hintTitle.className = isAutoTutorial
+    ? 'text-emerald-300 uppercase tracking-wider'
+    : 'text-amber-300 uppercase tracking-wider';
+  el.hintStepLabel.textContent = `${stepNumber}/${totalSteps}`;
   el.hintDesc.textContent = hintObj.desc;
-  el.hintVisualPanel.classList.remove('hidden');
-  el.battleMain.classList.add('hint-open');
+
+  if (stepNumber < totalSteps) {
+    el.btnHintNext.classList.remove('hidden');
+    el.btnHintNext.textContent = 'Butuh petunjuk lanjutan?';
+  } else {
+    el.btnHintNext.classList.add('hidden');
+  }
+  el.btnHintClose.textContent = isAutoTutorial ? 'Paham' : 'Tutup';
+  el.modalHint.classList.remove('hidden');
 }
 
 function loadStage(idx, keepHeroHp = false) {
@@ -1349,19 +1302,18 @@ function loadNextProblem() {
     el.equationText.textContent = state.currentProblem.equation;
   }
 
-  // Tutorial by Design: buka Tahap 1 otomatis (gratis) di soal konsep baru
+  // Tutorial by Design: buka pop-up Tahap 1 otomatis (gratis) di soal konsep baru
   el.btnAnalisis.disabled = false;
   el.btnAnalisis.classList.remove('opacity-40', 'anim-nudge');
   if (state.currentProblem.autoTutorial) {
     state.hintLevel = 1;
     renderHintPanel(state.currentProblem.hints[0], 1, state.currentProblem.hints.length, true);
-    el.btnAnalisisText.textContent = `Analisis Lanjutan (1/${state.currentProblem.hints.length})`;
+    el.btnAnalisisText.textContent = `Buka Panduan (1/${state.currentProblem.hints.length})`;
     if (state.currentProblem.tutorialLog) {
       setLog(state.currentProblem.tutorialLog);
     }
   } else {
-    el.hintVisualPanel.classList.add('hidden');
-    el.battleMain.classList.remove('hint-open');
+    el.modalHint.classList.add('hidden');
     el.btnAnalisisText.textContent = 'Skill: Analisis';
     if (state.mode === 'campaign' && state.turnInStage === 1) {
       setLog(STAGES[state.stageIdx].intro);
@@ -1561,26 +1513,28 @@ function handleAnswer(selectedVal, btnEl) {
   }
 }
 
-function handleAnalisis() {
+function handleAnalisis(forceAdvance = false) {
   if (state.isBusy || !state.currentProblem) return;
   const hints = state.currentProblem.hints;
-  if (state.hintLevel >= hints.length) return;
-
-  SoundFX.hint();
-  state.stats.hintsUsed += 1;
-  const currentHint = hints[state.hintLevel];
-  state.hintLevel += 1;
   el.btnAnalisis.classList.remove('anim-nudge');
 
-  renderHintPanel(currentHint, state.hintLevel, hints.length, false);
-
-  if (state.hintLevel < hints.length) {
-    el.btnAnalisisText.textContent = `Analisis Lanjutan (${state.hintLevel}/${hints.length})`;
+  // Jika belum ada hint terbuka atau tombol "Analisis Lanjutan" di dalam pop-up diklik
+  if (state.hintLevel === 0 || (forceAdvance && state.hintLevel < hints.length)) {
+    SoundFX.hint();
+    state.stats.hintsUsed += 1;
+    const nextHint = hints[state.hintLevel];
+    state.hintLevel += 1;
+    renderHintPanel(nextHint, state.hintLevel, hints.length, false);
   } else {
-    el.btnAnalisisText.textContent = 'Analisis Maksimal';
-    el.btnAnalisis.disabled = true;
-    el.btnAnalisis.classList.add('opacity-40');
+    // Buka kembali pop-up hint terakhir yang sudah terbuka (tanpa menambah hitungan hint)
+    SoundFX.click();
+    const isStillAuto = Boolean(state.currentProblem.autoTutorial && state.hintLevel === 1);
+    renderHintPanel(hints[state.hintLevel - 1], state.hintLevel, hints.length, isStillAuto);
   }
+
+  el.btnAnalisisText.textContent = state.hintLevel < hints.length
+    ? `Lihat Panduan (${state.hintLevel}/${hints.length})`
+    : `Lihat Analisis (${state.hintLevel}/${hints.length})`;
 }
 
 function endGame(isWin, starsEarned = 0) {
@@ -1698,10 +1652,6 @@ window.onload = function () {
     el.modalSettings.classList.remove('hidden');
   });
 
-  el.btnMenuEndless.addEventListener('click', () => {
-    if (!el.btnMenuEndless.disabled) startEndlessMode();
-  });
-
   // Modal Pengaturan
   el.btnCloseSettings.addEventListener('click', () => {
     SoundFX.click();
@@ -1734,26 +1684,14 @@ window.onload = function () {
     showScreen('home');
   });
 
-  el.btnHomeContinue.addEventListener('click', () => {
-    const targetIdx = Math.min(saveData.unlockedStage, STAGES.length - 1);
-    startStageFromHome(targetIdx);
-  });
-
   el.btnEndless.addEventListener('click', () => {
     if (!el.btnEndless.disabled) startEndlessMode();
-  });
-
-  el.btnGrimoire.addEventListener('click', () => {
-    SoundFX.click();
-    el.modalGrimoire.classList.remove('hidden');
   });
 
   el.btnCloseGrimoire.addEventListener('click', () => {
     SoundFX.click();
     el.modalGrimoire.classList.add('hidden');
   });
-
-  el.btnFreeMode.addEventListener('click', toggleFreeMode);
 
   el.muteBtnMenu.addEventListener('click', toggleMuteUI);
   el.muteBtnHome.addEventListener('click', toggleMuteUI);
@@ -1788,7 +1726,21 @@ window.onload = function () {
     showScreen('home');
   });
 
-  el.btnAnalisis.addEventListener('click', handleAnalisis);
+  el.btnAnalisis.addEventListener('click', () => handleAnalisis(false));
+
+  el.btnHintNext.addEventListener('click', () => handleAnalisis(true));
+
+  el.btnHintClose.addEventListener('click', () => {
+    SoundFX.click();
+    el.modalHint.classList.add('hidden');
+  });
+
+  el.modalHint.addEventListener('click', (e) => {
+    if (e.target === el.modalHint) {
+      SoundFX.click();
+      el.modalHint.classList.add('hidden');
+    }
+  });
 
   // Stage Clear & End Screen
   el.btnNextStage.addEventListener('click', () => {
